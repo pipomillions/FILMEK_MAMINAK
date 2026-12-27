@@ -43,6 +43,9 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;borde
 .sav .film{flex:none;width:160px;margin-right:18px;font-size:16px;box-shadow:none}
 @keyframes fut{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.szalag{overflow-x:auto}.sav{animation:none}}
+#koszonto{width:96vw;max-width:1100px;text-align:center}
+#kvideo{display:block;width:100%;max-height:75vh;background:#000;border-radius:8px}
+#koszonto button{font:inherit;font-weight:800;background:var(--sun);color:var(--ink);border:0;border-radius:30px;padding:14px 30px;margin:12px 6px 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -67,6 +70,12 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;borde
     <a id="kulso" target="_blank" rel="noopener">Nem indul? Nyisd meg új lapon</a>
     <button id="bezar">Bezárás</button>
   </div>
+</dialog>
+
+<dialog id="koszonto" aria-label="Köszönés">
+  <video id="kvideo" src="köszönés.mp4" controls playsinline preload="none"></video>
+  <button id="kinditas" hidden>▶ Videó indítása</button>
+  <button id="kbezar">Tovább a filmekhez</button>
 </dialog>
 
 <script>
@@ -154,9 +163,31 @@ async function ujFilmek(){
   $('uj').hidden = false;
 }
 
+// Köszönő videó: csak az első megnyitáskor jelenik meg.
+function koszontes(){
+  const kulcs = 'koszonesLatta';
+  try { if (localStorage.getItem(kulcs)) return; } catch {}
+
+  const doboz = $('koszonto'), video = $('kvideo'), indit = $('kinditas');
+  video.onplaying = () => {
+    indit.hidden = true;
+    try { localStorage.setItem(kulcs, '1'); } catch {}
+  };
+  video.onended = () => doboz.close();
+  doboz.onclose = () => video.pause();
+  $('kbezar').onclick = () => doboz.close();
+  indit.onclick = () => video.play();
+
+  doboz.showModal();
+  // Ha a böngésző tiltja az automatikus indítást, megjelenik a gomb.
+  video.play().catch(() => indit.hidden = false);
+}
+
 $('kereso').oninput = kirajzol;
 $('bezar').onclick = () => ablak.close();
 ablak.onclose = () => $('lejatszo').removeAttribute('src');
+
+koszontes();
 
 fetch('linkek.txt', {cache: 'no-store'})
   .then(v => { if (!v.ok) throw new Error(); return v.text(); })
