@@ -27,6 +27,14 @@ dialog{width:min(960px,96vw);border:4px solid var(--sun);border-radius:18px;padd
 dialog::backdrop{background:rgba(30,10,40,.85)}
 dialog h2{font-family:Lobster,cursive;font-weight:400;margin-bottom:10px}
 /* A lejátszó teljes képernyős nézete */
+ #x-vezerlo {
+  transition: opacity .5s ease;
+}
+
+#x-vezerlo.elrejtve {
+  opacity: 0;
+  pointer-events: none;
+}
 #ablak.lejatszas{
   position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
   max-width:none;max-height:none;margin:0;padding:10px;
@@ -92,6 +100,21 @@ dialog h2{font-family:Lobster,cursive;font-weight:400;margin-bottom:10px}
 </dialog>
 
 <script>
+ let csuszkaIdo;
+
+function csuszkaMutatasa() {
+  const csuszka = document.getElementById('x-vezerlo');
+
+  csuszka.classList.remove('elrejtve');
+  clearTimeout(csuszkaIdo);
+
+  csuszkaIdo = setTimeout(() => {
+    csuszka.classList.add('elrejtve');
+  }, 3000);
+}
+
+document.getElementById('x-eltolas').addEventListener('input', csuszkaMutatasa);
+document.getElementById('x-vezerlo').addEventListener('mousemove', csuszkaMutatasa);
 const $ = id => document.getElementById(id);
 const lista = $('lista'), uzenet = $('uzenet'), ablak = $('ablak');
 let filmek = [];
@@ -148,7 +171,7 @@ function megnyit(f){
   $('kulso').href = f.link;
   $('x-eltolas').value = 0;
   $('x-ertek').textContent = '0 px';
-  $('lejatszo').style.transform = 'translateX(0px) scale(1.5)';
+  $('lejatszo').style.transform = 'translateX(0px) scale(1.2)';
   ablak.classList.add('lejatszas');
   ablak.showModal();
 
