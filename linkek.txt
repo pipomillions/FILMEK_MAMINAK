@@ -1,3 +1,3 @@
 # Minden film egy új sorba: videólink,filmcím,kép
 # A # jellel kezdődő sorokat az oldal kihagyja.
-https://ok.ru/videoembed/18316153391844
+https://ok.ru/videoembed/18316153391844,Dűne_3,düne3.png
