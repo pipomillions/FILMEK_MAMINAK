@@ -1,5 +1,3 @@
 # Minden film egy új sorba: videólink,filmcím,kép
 # A # jellel kezdődő sorokat az oldal kihagyja.
-https://gu2jhfnhmn.mediadb.in/api/proxy/31743e43-b3b2-4ef5-96ea-4b0d64917f54/GK3Fh4Qcs?type=stream,KLÁRA_és_a_nap,klara.png
-https://4h9dpqtyjh.mediadb.in/api/proxy/02fb0969-efdf-4e9c-806f-a0042ff03069/Prl2xWhC3?type=stream,Kalapos_Macska,kalapos_macska.png
-https://hdmozi.hu/movies/kalapos-macska/
+https://ok.ru/videoembed/18316153391844
