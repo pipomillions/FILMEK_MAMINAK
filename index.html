@@ -30,6 +30,14 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;borde
 .sor{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:12px}
 .sor a{color:var(--sun)}
 #bezar{font:inherit;font-weight:800;background:var(--sun);color:var(--ink);border:0;border-radius:30px;padding:12px 26px;cursor:pointer}
+#uj{margin:0 0 28px;text-align:center}
+#uj h2{font-family:Lobster,cursive;font-weight:400;color:var(--berry);margin-bottom:8px}
+.szalag{overflow:hidden;background:var(--ink);border-block:8px dotted var(--sun);padding:12px 0}
+.sav{display:flex;width:max-content;animation:fut 30s linear infinite}
+.szalag:hover .sav,.szalag:focus-within .sav{animation-play-state:paused}
+.sav button{font:inherit;font-weight:800;color:var(--ink);background:var(--white);border:0;border-radius:30px;padding:10px 22px;margin-right:16px;white-space:nowrap;cursor:pointer}
+@keyframes fut{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.szalag{overflow-x:auto}.sav{animation:none}}
 </style>
 </head>
 <body>
@@ -38,6 +46,10 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;borde
   <p>Készítsd a popcornt, és válassz egy filmet! 🍿💛</p>
 </header>
 <main>
+  <section id="uj" hidden>
+    <h2>Új filmek az elmúlt 24 órában ✨</h2>
+    <div class="szalag"><div class="sav" id="sav"></div></div>
+  </section>
   <input id="kereso" type="search" placeholder="🔍 Film keresése" aria-label="Film keresése">
   <p id="uzenet" role="status">Filmek betöltése…</p>
   <div id="lista"></div>
@@ -94,16 +106,50 @@ function kirajzol(){
     const nev = document.createElement('strong');
     nev.textContent = f.cim;
     gomb.append(kep, nev);
-    gomb.onclick = () => {
-      $('cim').textContent = f.cim;
-      $('lejatszo').src = f.link;
-      $('kulso').href = f.link;
-      ablak.showModal();
-    };
+    gomb.onclick = () => megnyit(f);
     return gomb;
   }));
   uzenet.textContent = talalat.length ? '' :
     filmek.length ? 'Nincs ilyen című film.' : 'Még nincs film. Írj egy sort a linkek.txt fájlba.';
+}
+
+function megnyit(f){
+  $('cim').textContent = f.cim;
+  $('lejatszo').src = f.link;
+  $('kulso').href = f.link;
+  ablak.showModal();
+}
+
+// A GitHub előzményeiből nézi meg, mi került be az elmúlt 24 órában.
+async function ujFilmek(){
+  if (!location.hostname.endsWith('.github.io')) return;
+  const gazda = location.hostname.split('.')[0];
+  const elso = location.pathname.split('/')[1];
+  const repo = elso && !elso.endsWith('.html') ? elso : location.hostname;
+  const tegnap = new Date(Date.now() - 864e5).toISOString();
+  const v = await fetch(`https://api.github.com/repos/${gazda}/${repo}/commits?path=linkek.txt&until=${tegnap}&per_page=1`);
+  if (!v.ok) return;
+  const [regi] = await v.json();
+  let regiek = [];
+  if (regi){
+    const r = await fetch(`https://raw.githubusercontent.com/${gazda}/${repo}/${regi.sha}/linkek.txt`);
+    if (!r.ok) return;
+    regiek = feldolgoz(await r.text()).map(f => f.cim);
+  }
+  const ujak = filmek.filter(f => !regiek.includes(f.cim));
+  if (!ujak.length) return;
+
+  // Annyiszor ismétli, hogy a szalag mindig tele legyen.
+  const fel = [];
+  while (fel.length < 8) fel.push(...ujak);
+  $('sav').replaceChildren(...[...fel, ...fel].map(f => {
+    const b = document.createElement('button');
+    b.textContent = '🎬 ' + f.cim;
+    b.onclick = () => megnyit(f);
+    return b;
+  }));
+  $('sav').style.animationDuration = fel.length * 4 + 's';
+  $('uj').hidden = false;
 }
 
 $('kereso').oninput = kirajzol;
@@ -112,7 +158,7 @@ ablak.onclose = () => $('lejatszo').removeAttribute('src');
 
 fetch('linkek.txt', {cache: 'no-store'})
   .then(v => { if (!v.ok) throw new Error(); return v.text(); })
-  .then(t => { filmek = feldolgoz(t); kirajzol(); })
+  .then(t => { filmek = feldolgoz(t); kirajzol(); ujFilmek().catch(() => {}); })
   .catch(() => uzenet.textContent = 'A linkek.txt nem tölthető be. Legyen az index.html mellett, és az oldalt GitHubról nyisd meg.');
 </script>
 </body>
