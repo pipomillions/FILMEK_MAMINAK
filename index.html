@@ -57,7 +57,8 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;borde
 
 <dialog id="ablak" aria-labelledby="cim">
   <h2 id="cim"></h2>
-  <iframe id="lejatszo" title="Videólejátszó" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <iframe id="lejatszo" title="Videólejátszó" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+ 
   <div class="sor">
     <a id="kulso" target="_blank" rel="noopener">Nem indul? Nyisd meg új lapon</a>
     <button id="bezar">Bezárás</button>
