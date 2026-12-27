@@ -26,7 +26,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:5px solid var(-
 dialog{width:min(960px,96vw);border:4px solid var(--sun);border-radius:18px;padding:14px;background:var(--ink);color:var(--white);margin:auto}
 dialog::backdrop{background:rgba(30,10,40,.85)}
 dialog h2{font-family:Lobster,cursive;font-weight:400;margin-bottom:10px}
-iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:8px}
+/* A lejátszó teljes képernyős nézete */
+#ablak.lejatszas{
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+  max-width:none;max-height:none;margin:0;padding:10px;
+  border:0;border-radius:0;display:flex;flex-direction:column;gap:10px;
+  overflow:hidden;background:#080808;
+}
+#ablak.lejatszas h2{flex:none;margin:0 0 2px}
+#lejatszo-tarto{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#000}
+#lejatszo{display:block;width:100%;height:100%;border:0;border-radius:0;
+  transform:scale(1.5);transform-origin:top left;background:#000}
+#ablak.lejatszas .sor{flex:none;margin:0;padding:2px 4px}
+#ablak.lejatszas .sor a{font-size:14px}
+#bezar{padding:9px 22px}
 .sor{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:12px}
 .sor a{color:var(--sun)}
 #bezar{font:inherit;font-weight:800;background:var(--sun);color:var(--ink);border:0;border-radius:30px;padding:12px 26px;cursor:pointer}
@@ -57,8 +70,11 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;borde
 
 <dialog id="ablak" aria-labelledby="cim">
   <h2 id="cim"></h2>
-  <iframe id="lejatszo" title="Videólejátszó" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
- 
+  <div id="lejatszo-tarto">
+    <iframe id="lejatszo" title="Videólejátszó"
+      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
   <div class="sor">
     <a id="kulso" target="_blank" rel="noopener">Nem indul? Nyisd meg új lapon</a>
     <button id="bezar">Bezárás</button>
@@ -120,7 +136,14 @@ function megnyit(f){
   $('cim').textContent = f.cim;
   $('lejatszo').src = f.link;
   $('kulso').href = f.link;
+  ablak.classList.add('lejatszas');
   ablak.showModal();
+
+  // A teljes oldal kerül böngészős teljes képernyőre.
+  // Ha a böngésző ezt nem engedélyezi, a fix pozíciós ablak akkor is kitölti a nézetet.
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
 }
 
 // A GitHub előzményeiből nézi meg, mi került be az elmúlt 24 órában.
@@ -152,7 +175,13 @@ async function ujFilmek(){
 
 $('kereso').oninput = kirajzol;
 $('bezar').onclick = () => ablak.close();
-ablak.onclose = () => $('lejatszo').removeAttribute('src');
+ablak.onclose = () => {
+  $('lejatszo').removeAttribute('src');
+  ablak.classList.remove('lejatszas');
+  if (document.fullscreenElement && document.exitFullscreen){
+    document.exitFullscreen().catch(() => {});
+  }
+};
 
 fetch('linkek.txt', {cache: 'no-store'})
   .then(v => { if (!v.ok) throw new Error(); return v.text(); })
