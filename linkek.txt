@@ -1,4 +1,11 @@
 # Minden film egy új sorba: videólink,filmcím,kép
 # A # jellel kezdődő sorokat az oldal kihagyja.
 https://ok.ru/videoembed/18316153391844,Dűne_3,düne3.png
-https://ok.ru/videoembed/18390315895524?nochat=1,JUMAJI_3,jumanji3.png
+https://ok.ru/videoembed/18390315895524?nochat=1,JUMAJI_3,jumanji3.
+https://ok.ru/videoembed/17321132231352?nochat=1,A_sivatag_fia,sivatagfia.png
+https://ok.ru/videoembed/16835178531443?nochat=1,Prérifarkas_visszavág,prérifarkas.png
+https://videa.hu/player?v=BgROXNAvBmoDKG83&autoplay=1&enableJsApi=1&apiKey=PKeut6dEjAJYKYRp,MEGAN,megan.png
+https://ok.ru/videoembed/18036561873636?nochat=1,Zsákos,zsákos.png
+https://ok.ru/videoembed/18022478252772?nochat=1,Bálnahullás,bálnahullás.png
+https://ok.ru/videoembed/18258492852964?nochat=1,Bosszúállók:_DoctorDoom,doctordoom.png
+https://ok.ru/videoembed/18174601988836?nochat=1,Rossz_napom_van,rossznapomvan.png
