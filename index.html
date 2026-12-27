@@ -26,32 +26,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:5px solid var(-
 dialog{width:min(960px,96vw);border:4px solid var(--sun);border-radius:18px;padding:14px;background:var(--ink);color:var(--white);margin:auto}
 dialog::backdrop{background:rgba(30,10,40,.85)}
 dialog h2{font-family:Lobster,cursive;font-weight:400;margin-bottom:10px}
-/* A lejátszó teljes képernyős nézete */
- #x-vezerlo {
-  transition: opacity .5s ease;
-}
-
-#x-vezerlo.elrejtve {
-  opacity: 0;
-  pointer-events: none;
-}
-#ablak.lejatszas{
-  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
-  max-width:none;max-height:none;margin:0;padding:10px;
-  border:0;border-radius:0;display:flex;flex-direction:column;gap:10px;
-  overflow:hidden;background:#080808;
-}
-#ablak.lejatszas h2{flex:none;margin:0 0 2px}
-#lejatszo-tarto{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#000}
-#lejatszo{display:block;width:100%;height:100%;border:0;border-radius:0;
-  transform:scale(1.5);transform-origin:top left;background:#000}
-#ablak.lejatszas .sor{flex:none;margin:0;padding:2px 4px;align-items:center}
-#ablak.lejatszas .sor a{font-size:14px}
-#x-vezerlo{flex:none;display:flex;align-items:center;gap:14px;
-  padding:8px 14px 12px;background:#171717;color:#fff}
-#x-vezerlo label{font-size:14px;white-space:nowrap}
-#x-eltolas{width:100%;accent-color:#ffd23f;cursor:pointer}
-#x-ertek{min-width:42px;text-align:right;font-size:13px;color:#ffd23f}
+iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:8px}
 .sor{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:12px}
 .sor a{color:var(--sun)}
 #bezar{font:inherit;font-weight:800;background:var(--sun);color:var(--ink);border:0;border-radius:30px;padding:12px 26px;cursor:pointer}
@@ -82,39 +57,14 @@ dialog h2{font-family:Lobster,cursive;font-weight:400;margin-bottom:10px}
 
 <dialog id="ablak" aria-labelledby="cim">
   <h2 id="cim"></h2>
-  <div id="lejatszo-tarto">
-    <iframe id="lejatszo" title="Videólejátszó"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
-      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-      allowfullscreen></iframe>
-  </div>
+  <iframe id="lejatszo" title="Videólejátszó" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   <div class="sor">
     <a id="kulso" target="_blank" rel="noopener">Nem indul? Nyisd meg új lapon</a>
-    <span style="font-size:13px;color:#ccc">Kilépés: Esc</span>
-  </div>
-  <div id="x-vezerlo">
-    <label for="x-eltolas">Vízszintes pozíció</label>
-    <input id="x-eltolas" type="range" min="-500" max="500" value="0" step="5">
-    <span id="x-ertek">0 px</span>
+    <button id="bezar">Bezárás</button>
   </div>
 </dialog>
 
 <script>
- let csuszkaIdo;
-
-function csuszkaMutatasa() {
-  const csuszka = document.getElementById('x-vezerlo');
-
-  csuszka.classList.remove('elrejtve');
-  clearTimeout(csuszkaIdo);
-
-  csuszkaIdo = setTimeout(() => {
-    csuszka.classList.add('elrejtve');
-  }, 3000);
-}
-
-document.getElementById('x-eltolas').addEventListener('input', csuszkaMutatasa);
-document.getElementById('x-vezerlo').addEventListener('mousemove', csuszkaMutatasa);
 const $ = id => document.getElementById(id);
 const lista = $('lista'), uzenet = $('uzenet'), ablak = $('ablak');
 let filmek = [];
@@ -169,17 +119,7 @@ function megnyit(f){
   $('cim').textContent = f.cim;
   $('lejatszo').src = f.link;
   $('kulso').href = f.link;
-  $('x-eltolas').value = 0;
-  $('x-ertek').textContent = '0 px';
-  $('lejatszo').style.transform = 'translateX(0px) scale(1.2)';
-  ablak.classList.add('lejatszas');
   ablak.showModal();
-
-  // A teljes oldal kerül böngészős teljes képernyőre.
-  // Ha a böngésző ezt nem engedélyezi, a fix pozíciós ablak akkor is kitölti a nézetet.
-  if (!document.fullscreenElement && document.documentElement.requestFullscreen){
-    document.documentElement.requestFullscreen().catch(() => {});
-  }
 }
 
 // A GitHub előzményeiből nézi meg, mi került be az elmúlt 24 órában.
@@ -210,19 +150,8 @@ async function ujFilmek(){
 }
 
 $('kereso').oninput = kirajzol;
-$('x-eltolas').addEventListener('input', e => {
-  const x = Number(e.target.value);
-  $('lejatszo').style.transform = `translateX(${x}px) scale(1.5)`;
-  $('x-ertek').textContent = `${x} px`;
-});
-
-ablak.onclose = () => {
-  $('lejatszo').removeAttribute('src');
-  ablak.classList.remove('lejatszas');
-  if (document.fullscreenElement && document.exitFullscreen){
-    document.exitFullscreen().catch(() => {});
-  }
-};
+$('bezar').onclick = () => ablak.close();
+ablak.onclose = () => $('lejatszo').removeAttribute('src');
 
 fetch('linkek.txt', {cache: 'no-store'})
   .then(v => { if (!v.ok) throw new Error(); return v.text(); })
