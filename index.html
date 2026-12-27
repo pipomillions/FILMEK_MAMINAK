@@ -35,7 +35,7 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;borde
 .szalag{overflow:hidden;background:var(--ink);border-block:8px dotted var(--sun);padding:12px 0}
 .sav{display:flex;width:max-content;animation:fut 30s linear infinite}
 .szalag:hover .sav,.szalag:focus-within .sav{animation-play-state:paused}
-.sav button{font:inherit;font-weight:800;color:var(--ink);background:var(--white);border:0;border-radius:30px;padding:10px 22px;margin-right:16px;white-space:nowrap;cursor:pointer}
+.sav .film{flex:none;width:160px;margin-right:18px;font-size:16px;box-shadow:none}
 @keyframes fut{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.szalag{overflow-x:auto}.sav{animation:none}}
 </style>
@@ -89,10 +89,7 @@ function ikon(){
   return d;
 }
 
-function kirajzol(){
-  const keres = $('kereso').value.toLocaleLowerCase('hu');
-  const talalat = filmek.filter(f => f.cim.toLocaleLowerCase('hu').includes(keres));
-  lista.replaceChildren(...talalat.map(f => {
+function kartya(f){
     const gomb = document.createElement('button');
     gomb.className = 'film';
     let kep = ikon();
@@ -108,7 +105,12 @@ function kirajzol(){
     gomb.append(kep, nev);
     gomb.onclick = () => megnyit(f);
     return gomb;
-  }));
+}
+
+function kirajzol(){
+  const keres = $('kereso').value.toLocaleLowerCase('hu');
+  const talalat = filmek.filter(f => f.cim.toLocaleLowerCase('hu').includes(keres));
+  lista.replaceChildren(...talalat.map(kartya));
   uzenet.textContent = talalat.length ? '' :
     filmek.length ? 'Nincs ilyen című film.' : 'Még nincs film. Írj egy sort a linkek.txt fájlba.';
 }
@@ -142,12 +144,7 @@ async function ujFilmek(){
   // Annyiszor ismétli, hogy a szalag mindig tele legyen.
   const fel = [];
   while (fel.length < 8) fel.push(...ujak);
-  $('sav').replaceChildren(...[...fel, ...fel].map(f => {
-    const b = document.createElement('button');
-    b.textContent = '🎬 ' + f.cim;
-    b.onclick = () => megnyit(f);
-    return b;
-  }));
+  $('sav').replaceChildren(...[...fel, ...fel].map(kartya));
   $('sav').style.animationDuration = fel.length * 4 + 's';
   $('uj').hidden = false;
 }
