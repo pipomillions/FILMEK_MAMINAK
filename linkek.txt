@@ -13,11 +13,11 @@ https://ok.ru/videoembed/18174601988836?nochat=1,Rossz_napom_van,rossznapomvan.p
 
 https://videa.hu/player?v=XrGSbhRE2UjnFCWs,Halálos_Iramban1,iramban1.png
 http://videa.hu/player?v=oVFSuUXlVAnQfYnK,Halálos_Iramban2,iramban2.png
-//videa.hu/player?v=Gms2ytTR9xrUEfql,Halálos_Iramban3,iramban3.png
-//videa.hu/player?v=8bUmLzRoP0APGNos,Halálos_Iramban4,iramban4.png
-//videa.hu/player?v=lf05aulVBaS4cKXM,Halálos_Irmban5,iramban5.png
-//videa.hu/player?v=Bug8Ajt77A2RUYGW,Halálos_Iramban6,iramban6.png
-//videa.hu/player?v=KTlGfvSVxQSINnjE,Halálos_Iramban7,iramban7.png
-//videa.hu/player?v=wnevqfOHVJdhpIJq,Halálos_Iramban8,iramban8.png
-src="//videa.hu/player?v=k10bse132ZXGcaNn,Halálos_Iramban9,iramban9.png
-/videa.hu/player?v=6bS7u2dlA5NeMalI,Halálos_Iramban10,iramban10.png
+https://videa.hu/player?v=Gms2ytTR9xrUEfql,Halálos_Iramban3,iramban3.png
+https://videa.hu/player?v=8bUmLzRoP0APGNos,Halálos_Iramban4,iramban4.png
+https://videa.hu/player?v=lf05aulVBaS4cKXM,Halálos_Irmban5,iramban5.png
+https://videa.hu/player?v=Bug8Ajt77A2RUYGW,Halálos_Iramban6,iramban6.png
+https://videa.hu/player?v=KTlGfvSVxQSINnjE,Halálos_Iramban7,iramban7.png
+https://videa.hu/player?v=wnevqfOHVJdhpIJq,Halálos_Iramban8,iramban8.png
+https://videa.hu/player?v=k10bse132ZXGcaNn,Halálos_Iramban9,iramban9.png
+https://videa.hu/player?v=6bS7u2dlA5NeMalI,Halálos_Iramban10,iramban10.png
