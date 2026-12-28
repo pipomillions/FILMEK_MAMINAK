@@ -1,6 +1,8 @@
 # Minden film egy új sorba: videólink,filmcím,kép
 # A # jellel kezdődő sorokat az oldal kihagyja.
 
+https://videa.hu/player?v=p2L5NhtBu3bPBPvf,Dűne_1,düne1.png
+https://videa.hu/player?v=4tgXEwfUQlRKsv3w,Dűne_2,düne2.png
 https://ok.ru/videoembed/18316153391844,Dűne_3,düne3.png
 https://ok.ru/videoembed/18390315895524?nochat=1,JUMANJI_3,jumanji3.png
 https://ok.ru/videoembed/17321132231352?nochat=1,A_sivatag_fia,sivatagfia.png
@@ -20,4 +22,4 @@ https://videa.hu/player?v=Bug8Ajt77A2RUYGW,Halálos_Iramban6,iramban6.png
 https://videa.hu/player?v=KTlGfvSVxQSINnjE,Halálos_Iramban7,iramban7.png
 https://videa.hu/player?v=wnevqfOHVJdhpIJq,Halálos_Iramban8,iramban8.png
 https://videa.hu/player?v=k10bse132ZXGcaNn,Halálos_Iramban9,iramban9.png
-https://videa.hu/player?v=6bS7u2dlA5NeMalI,Halálos_Iramban10,iramban10.png
+https://videa.hu/player?v=6bS7u2dlA5NeMalI,HalálosIramban10,iramban10.png
