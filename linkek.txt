@@ -23,3 +23,13 @@ https://videa.hu/player?v=KTlGfvSVxQSINnjE,Halálos_Iramban7,iramban7.png
 https://videa.hu/player?v=wnevqfOHVJdhpIJq,Halálos_Iramban8,iramban8.png
 https://videa.hu/player?v=k10bse132ZXGcaNn,Halálos_Iramban9,iramban9.png
 https://videa.hu/player?v=6bS7u2dlA5NeMalI,HalálosIramban10,iramban10.png
+
+https://videa.hu/player?v=F9NnCHAESyuRSXR3,Hullahó_akció,hulakcio.png
+https://ok.ru/videoembed/16911193213624,AZ_Utolsó_mérkőzés,mérkőzés.png
+https://ok.ru/videoembed/17655282076388,A_Vadon_szíve,vadon.png
+https://videa.hu/player?v=kOxkcIBSTdjW5Fpm,Zendülés,zendülés.png
+https://ok.ru/videoembed/14741840333496,AZ_Univerzum_védelmezői,univerzum.png
+https://ok.ru/videoembed/15489754204883,Árvíz,árviz.png
+https://ok.ru/videoembed/18400334187236,Szellem-katona,szellemkatona.png
+https://ok.ru/videoembed/17026710244024,HEXE-varázsbirodalom,hexe.png
+https://ok.ru/videoembed/17042387045048,Galéria-tulajdonos,tulaj.png
